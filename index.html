@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>M3U/M3U8 Generator</title>
+  <script type="importmap">
+  {
+    "imports": {}
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div class="col">
+      <div class="controls">
+        <label class="row"><span>Format</span>
+          <select id="format">
+            <option value="m3u">EXTM3U (audio/playlist)</option>
+            <option value="hls_media">HLS Media Playlist (.m3u8)</option>
+            <option value="hls_master">HLS Master Playlist (.m3u8)</option>
+          </select>
+        </label>
+
+        <label class="row"><span>Playlist Title (optional)</span>
+          <input id="playlistTitle" placeholder="e.g. My Streams" />
+        </label>
+
+        <label class="row"><span>Target duration (HLS)</span>
+          <input id="targetDuration" type="number" min="1" value="10" />
+        </label>
+
+        <div class="row buttons">
+          <button id="addEntry">+ Add entry</button>
+          <button id="generate">Generate</button>
+          <button id="clear">Clear</button>
+        </div>
+      </div>
+
+      <div id="entries" class="entries"></div>
+    </div>
+
+    <div class="col output">
+      <div id="files" class="files"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
